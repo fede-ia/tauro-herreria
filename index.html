@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAURO Soluciones Integrales | Herrería y Muebles Industriales — Salta</title>
+  <meta name="description" content="Tauro Soluciones Integrales — Herrería y muebles industriales en Salta. Rejas, portones, estructuras metálicas, muebles comerciales y más. Fabricación e instalación con garantía." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:          #0a0a0a;
+      --bg-card:     #111111;
+      --bg-section:  #0e0e0e;
+      --bg-alt:      #141414;
+      --orange:      #e85c0d;
+      --orange-light:#ff6b1a;
+      --orange-dim:  rgba(232,92,13,.15);
+      --steel:       #8a9bb0;
+      --border:      #222222;
+      --border-light:#2e2e2e;
+      --white:       #f5f5f5;
+      --gray:        #707070;
+      --gray-light:  #9a9a9a;
+      --font-head:   'Barlow Condensed', sans-serif;
+      --font-body:   'Barlow', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ═══════════════════════════════════════════
+       UTILITY
+    ═══════════════════════════════════════════ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+    .tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+    .section-title span { color: var(--orange); }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--gray-light);
+      max-width: 520px;
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--orange-light);
+      transform: translateX(-100%);
+      transition: transform .3s ease;
+    }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border-light);
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* Blueprint grid overlay */
+    .blueprint-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,92,13,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,92,13,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Corner blueprint accents */
+    .corner-tl, .corner-tr, .corner-bl, .corner-br {
+      position: absolute;
+      width: 20px; height: 20px;
+      pointer-events: none;
+    }
+    .corner-tl { top: 16px; left: 16px;  border-top: 2px solid var(--orange); border-left:  2px solid var(--orange); }
+    .corner-tr { top: 16px; right: 16px; border-top: 2px solid var(--orange); border-right: 2px solid var(--orange); }
+    .corner-bl { bottom: 16px; left: 16px;  border-bottom: 2px solid var(--orange); border-left:  2px solid var(--orange); }
+    .corner-br { bottom: 16px; right: 16px; border-bottom: 2px solid var(--orange); border-right: 2px solid var(--orange); }
+
+    /* ═══════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: all .4s ease;
+      padding: 20px 0;
+    }
+    #nav.scrolled {
+      background: rgba(10,10,10,.96);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo .logo-main {
+      font-family: var(--font-head);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-logo .logo-main span { color: var(--orange); }
+    .nav-logo .logo-sub {
+      font-family: var(--font-head);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--orange);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta { display: flex; align-items: center; gap: 16px; }
+
+    .nav-fb {
+      font-family: var(--font-head);
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s;
+    }
+    .nav-fb:hover { color: var(--orange); }
+    .nav-fb svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      transition: all .3s;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,10,.98);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--white);
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--orange); }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 32px;
+      color: var(--white);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-video-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-video-wrap video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.32) saturate(.5);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(10,10,10,.94) 45%, rgba(10,10,10,.25) 100%),
+        linear-gradient(to top, rgba(10,10,10,.8) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .hero-blueprint {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(rgba(232,92,13,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,92,13,.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 140px 0 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange-dim);
+      border: 1px solid rgba(232,92,13,.3);
+      padding: 8px 16px;
+      margin-bottom: 28px;
+    }
+    .hero-badge span {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(52px, 8vw, 110px);
+      font-weight: 900;
+      line-height: .95;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      max-width: 760px;
+    }
+    .hero-title .line-orange  { color: var(--orange); display: block; }
+    .hero-title .line-outline {
+      -webkit-text-stroke: 1px rgba(255,255,255,.4);
+      color: transparent;
+    }
+
+    .hero-desc {
+      margin-top: 24px;
+      font-size: 17px;
+      color: var(--gray-light);
+      max-width: 460px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-services-bar {
+      margin-top: 72px;
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+    .hero-service-item {
+      flex: 1;
+      padding: 18px 24px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background .3s;
+    }
+    .hero-service-item:last-child { border-right: none; }
+    .hero-service-item:hover { background: var(--orange-dim); }
+    .hero-service-icon {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero-service-icon svg { width: 24px; height: 24px; fill: var(--orange); }
+    .hero-service-text {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .scroll-indicator span {
+      font-family: var(--font-head);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--orange), transparent);
+      animation: scrollDown 2s infinite;
+    }
+    @keyframes scrollDown {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ═══════════════════════════════════════════
+       STATS STRIP
+    ═══════════════════════════════════════════ */
+    #stats {
+      background: var(--orange);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #stats::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(0,0,0,.05) 10px,
+        rgba(0,0,0,.05) 20px
+      );
+    }
+
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+    }
+
+    .stat-item {
+      padding: 32px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.2);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 52px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .stat-plus { color: rgba(255,255,255,.6); }
+
+    .stat-label {
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      margin-top: 6px;
+    }
+
+    /* ═══════════════════════════════════════════
+       SERVICIOS
+    ═══════════════════════════════════════════ */
+    #servicios {
+      padding: 100px 0;
+      background: var(--bg-section);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .servicios-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .servicio-card {
+      background: var(--bg-card);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: all .4s ease;
+      cursor: default;
+    }
+    .servicio-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .servicio-card:hover { background: var(--bg-alt); }
+    .servicio-card:hover::before { transform: scaleX(1); }
+
+    .servicio-num {
+      font-family: var(--font-head);
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--border-light);
+      line-height: 1;
+      margin-bottom: 16px;
+      transition: color .4s;
+    }
+    .servicio-card:hover .servicio-num { color: var(--orange-dim); }
+
+    .servicio-icon {
+      width: 52px; height: 52px;
+      background: var(--orange-dim);
+      border: 1px solid rgba(232,92,13,.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      transition: background .3s;
+    }
+    .servicio-card:hover .servicio-icon { background: var(--orange); }
+    .servicio-icon svg { width: 26px; height: 26px; fill: var(--orange); transition: fill .3s; }
+    .servicio-card:hover .servicio-icon svg { fill: #fff; }
+
+    .servicio-title {
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .servicio-desc {
+      font-size: 15px;
+      color: var(--gray-light);
+      line-height: 1.7;
+    }
+
+    .servicio-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all .3s ease;
+    }
+    .servicio-card:hover .servicio-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ═══════════════════════════════════════════
+       TRABAJOS
+    ═══════════════════════════════════════════ */
+    #trabajos {
+      padding: 100px 0;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .trabajos-head { margin-bottom: 64px; }
+
+    .trabajos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .trabajo-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .trabajo-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease, filter .6s ease;
+      filter: brightness(.75) saturate(.7);
+    }
+    .trabajo-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(.45) saturate(.5);
+    }
+
+    .trabajo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,.95) 0%, rgba(10,10,10,.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      transition: all .4s ease;
+    }
+
+    .trabajo-cat {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all .4s ease .1s;
+    }
+
+    .trabajo-title {
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .trabajo-desc {
+      font-size: 14px;
+      color: var(--gray-light);
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all .4s ease;
+    }
+
+    .trabajo-fb {
+      font-family: var(--font-head);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gray);
+      margin-top: 12px;
+      opacity: 0;
+      transition: opacity .4s ease .2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trabajo-fb svg { width: 12px; height: 12px; fill: var(--gray); }
+
+    .trabajo-card:hover .trabajo-cat  { opacity: 1; transform: translateY(0); }
+    .trabajo-card:hover .trabajo-desc { max-height: 80px; opacity: 1; }
+    .trabajo-card:hover .trabajo-fb   { opacity: 1; }
+
+    .trabajo-corner {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      border-top: 2px solid var(--orange);
+      border-right: 2px solid var(--orange);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    .trabajo-card:hover .trabajo-corner { opacity: 1; }
+
+    /* ═══════════════════════════════════════════
+       VIDEO SAMUEL
+    ═══════════════════════════════════════════ */
+    #samuel {
+      padding: 100px 0;
+      background: var(--bg-alt);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .samuel-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .samuel-video-wrap { position: relative; }
+
+    .samuel-video-frame {
+      position: relative;
+      aspect-ratio: 9/16;
+      max-height: 560px;
+      overflow: hidden;
+    }
+    .samuel-video-frame video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .samuel-frame-deco {
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      border: 2px solid var(--orange);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .samuel-tag-top {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--orange);
+      padding: 6px 14px;
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .samuel-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      cursor: pointer;
+      background: rgba(0,0,0,.35);
+      transition: background .3s;
+    }
+    .samuel-play:hover { background: rgba(0,0,0,.1); }
+    .samuel-play svg { width: 64px; height: 64px; fill: rgba(255,255,255,.9); transition: transform .3s; }
+    .samuel-play:hover svg { transform: scale(1.1); }
+    .samuel-play.hidden { display: none; }
+
+    .samuel-title {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .samuel-title span { color: var(--orange); }
+
+    .samuel-text {
+      font-size: 16px;
+      color: var(--gray-light);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .samuel-data {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .samuel-data-item {
+      border: 1px solid var(--border);
+      padding: 20px;
+      background: var(--bg-card);
+    }
+    .samuel-data-val {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .samuel-data-label {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    /* ═══════════════════════════════════════════
+       POR QUÉ TAURO
+    ═══════════════════════════════════════════ */
+    #porque {
+      padding: 100px 0;
+      background: var(--bg-section);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .porque-bg-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-head);
+      font-size: 200px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -10px;
+      color: rgba(255,255,255,.018);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .porque-head {
+      text-align: center;
+      margin-bottom: 72px;
+      position: relative;
+    }
+
+    .porque-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      position: relative;
+    }
+
+    .porque-item {
+      background: var(--bg-card);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+    .porque-item:hover { background: var(--bg-alt); }
+    .porque-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(to right, var(--orange), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .porque-item:hover::after { transform: scaleX(1); }
+
+    .porque-icon-wrap {
+      width: 56px; height: 56px;
+      border: 1px solid var(--border-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      position: relative;
+      transition: border-color .3s;
+    }
+    .porque-item:hover .porque-icon-wrap { border-color: var(--orange); }
+    .porque-icon-wrap::before {
+      content: '';
+      position: absolute;
+      top: -4px; left: -4px;
+      width: 12px; height: 12px;
+      border-top: 2px solid var(--orange);
+      border-left: 2px solid var(--orange);
+    }
+    .porque-icon-wrap svg { width: 28px; height: 28px; fill: var(--orange); }
+
+    .porque-title {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .porque-desc {
+      font-size: 14px;
+      color: var(--gray-light);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════
+       PROCESO
+    ═══════════════════════════════════════════ */
+    #proceso {
+      padding: 100px 0;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .proceso-head { margin-bottom: 72px; }
+
+    .proceso-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .proceso-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right,
+        transparent 0%,
+        var(--border-light) 10%,
+        var(--border-light) 90%,
+        transparent 100%
+      );
+      z-index: 0;
+    }
+
+    .proceso-step {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .paso-num-wrap {
+      width: 72px; height: 72px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      margin: 0 auto 28px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      transition: all .3s;
+    }
+    .proceso-step:hover .paso-num-wrap {
+      border-color: var(--orange);
+      background: var(--orange-dim);
+    }
+
+    .paso-num {
+      font-family: var(--font-head);
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--orange);
+    }
+
+    .paso-dot {
+      position: absolute;
+      top: 50%; right: -1px;
+      transform: translateY(-50%);
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+
+    .paso-title {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .paso-desc {
+      font-size: 14px;
+      color: var(--gray-light);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       PRESENCIA — CAMIONETA
+    ═══════════════════════════════════════════ */
+    #presencia {
+      position: relative;
+      overflow: hidden;
+      height: 440px;
+    }
+    #presencia img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.38) saturate(.5);
+    }
+
+    .presencia-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(10,10,10,.92) 40%, rgba(10,10,10,.25) 100%);
+      display: flex;
+      align-items: center;
+    }
+
+    .presencia-content { padding: 0 40px; max-width: 600px; }
+
+    .presencia-title {
+      font-family: var(--font-head);
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .presencia-title span { color: var(--orange); }
+
+    .presencia-tel {
+      font-family: var(--font-head);
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .presencia-desc {
+      font-size: 16px;
+      color: var(--gray-light);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIOS
+    ═══════════════════════════════════════════ */
+    #testimonios {
+      padding: 100px 0;
+      background: var(--bg-alt);
+      position: relative;
+    }
+
+    .testimonios-head {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+    }
+
+    .testimonio-card {
+      background: var(--bg-card);
+      padding: 40px 32px;
+      position: relative;
+    }
+
+    .testimonio-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .star { color: var(--orange); font-size: 16px; }
+
+    .testimonio-text {
+      font-size: 15px;
+      color: var(--gray-light);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .testimonio-text::before {
+      content: '"';
+      font-family: var(--font-head);
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--orange-dim);
+      position: absolute;
+      top: -20px; left: -8px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonio-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .author-avatar {
+      width: 44px; height: 44px;
+      background: var(--orange-dim);
+      border: 1px solid rgba(232,92,13,.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .author-name {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .author-loc {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    /* ═══════════════════════════════════════════
+       CTA FINAL
+    ═══════════════════════════════════════════ */
+    #contacto {
+      padding: 120px 0;
+      background: var(--bg-section);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contacto-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,92,13,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,92,13,.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .contacto-inner {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contacto-title {
+      font-family: var(--font-head);
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .contacto-title span { color: var(--orange); }
+
+    .contacto-sub {
+      font-size: 18px;
+      color: var(--gray-light);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    .contacto-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: filter .3s;
+    }
+    .btn-whatsapp:hover { filter: brightness(1.15); }
+    .btn-whatsapp svg { width: 22px; height: 22px; fill: #fff; }
+
+    .contacto-tel {
+      margin-top: 36px;
+      font-family: var(--font-head);
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+    .contacto-tel a { color: var(--orange); }
+    .contacto-tel a:hover { text-decoration: underline; }
+
+    .contacto-fb {
+      margin-top: 14px;
+      font-family: var(--font-head);
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .contacto-fb a { color: var(--gray-light); transition: color .2s; display: flex; align-items: center; gap: 6px; }
+    .contacto-fb a:hover { color: var(--orange); }
+    .contacto-fb svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    #footer {
+      background: #080808;
+      border-top: 1px solid var(--border);
+      padding: 64px 0 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand .logo-main {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .footer-brand .logo-main span { color: var(--orange); }
+    .footer-brand .logo-sub {
+      font-family: var(--font-head);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+      margin-top: 20px;
+      max-width: 300px;
+    }
+
+    .footer-fb-link {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      transition: color .2s;
+    }
+    .footer-fb-link:hover { color: var(--orange); }
+    .footer-fb-link svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .footer-col-title {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: var(--gray);
+      transition: color .2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-links a::before { content: '▸'; color: var(--orange); font-size: 10px; }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .footer-contact-icon { color: var(--orange); font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+    .footer-contact-text { font-size: 14px; color: var(--gray); line-height: 1.5; }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy { font-size: 13px; color: var(--gray); }
+    .footer-copy span { color: var(--orange); }
+
+    /* ═══════════════════════════════════════════
+       SCROLL ANIMATIONS
+    ═══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .samuel-inner { grid-template-columns: 1fr; gap: 48px; }
+      .samuel-video-frame { max-height: 420px; aspect-ratio: 16/9; }
+      .proceso-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .proceso-steps::before { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+      .nav-cta .btn { display: none; }
+
+      .hero-services-bar {
+        flex-direction: column;
+        border: none; gap: 1px;
+      }
+      .hero-service-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .hero-service-item:last-child { border-bottom: none; }
+
+      .servicios-grid    { grid-template-columns: 1fr; }
+      .trabajos-grid     { grid-template-columns: 1fr; }
+      .porque-grid       { grid-template-columns: 1fr; }
+      .testimonios-grid  { grid-template-columns: 1fr; }
+      .footer-top        { grid-template-columns: 1fr; gap: 40px; }
+
+      #presencia { height: auto; }
+      #presencia img { height: 300px; }
+      .presencia-content { padding: 40px 24px; max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-inner   { grid-template-columns: repeat(2, 1fr); }
+      .proceso-steps { grid-template-columns: 1fr; }
+      .samuel-data   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════ -->
+  <nav id="nav">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="#" class="nav-logo">
+          <div class="logo-main">TAU<span>RO</span></div>
+          <div class="logo-sub">Soluciones Integrales</div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#trabajos">Trabajos</a></li>
+          <li><a href="#porque">Nosotros</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="https://web.facebook.com/profile.php?id=100063889722208&locale=es_LA" target="_blank" class="nav-fb">
+            <!-- Facebook icon -->
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Tauro Herrería
+          </a>
+          <a href="https://wa.me/5493872222714" target="_blank" class="btn btn-primary">
+            <span>Consultá ahora</span>
+          </a>
+        </div>
+
+        <div class="hamburger" id="hamburger" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Cerrar">✕</button>
+    <a href="#servicios" class="mobile-link">Servicios</a>
+    <a href="#trabajos" class="mobile-link">Trabajos</a>
+    <a href="#porque" class="mobile-link">Nosotros</a>
+    <a href="#proceso" class="mobile-link">Proceso</a>
+    <a href="#contacto" class="mobile-link">Contacto</a>
+    <a href="https://wa.me/5493872222714" target="_blank" class="btn btn-primary" style="margin-top:16px">
+      <span>Consultá ahora</span>
+    </a>
+    <a href="https://web.facebook.com/profile.php?id=100063889722208&locale=es_LA" target="_blank"
+       style="font-family:var(--font-head);font-size:13px;letter-spacing:2px;color:var(--gray-light);margin-top:8px;display:flex;align-items:center;gap:8px">
+      <svg style="width:14px;height:14px;fill:currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      Tauro Herrería
+    </a>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-video-wrap">
+      <video autoplay muted loop playsinline>
+        <source src="samuel soldando.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-blueprint"></div>
+
+    <div class="corner-tl" style="top:80px;left:24px;"></div>
+    <div class="corner-tr" style="top:80px;right:24px;"></div>
+
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span>Salta, Argentina — Herrería y muebles industriales de precisión</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span>Hierro</span>
+          <span class="line-orange">que habla</span>
+          <span class="line-outline">por sí solo</span>
+        </h1>
+
+        <p class="hero-desc">
+          Fabricamos rejas, portones, estructuras metálicas y muebles industriales con la solidez y precisión que tu proyecto exige. Más de 10 años trabajando el hierro en Salta.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/5493872222714" target="_blank" class="btn btn-primary">
+            <span>Pedí tu presupuesto</span>
+          </a>
+          <a href="#trabajos" class="btn btn-outline">Ver trabajos</a>
+        </div>
+
+        <div class="hero-services-bar reveal">
+          <div class="hero-service-item">
+            <div class="hero-service-icon">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <span class="hero-service-text">Rejas y portones</span>
+          </div>
+          <div class="hero-service-item">
+            <div class="hero-service-icon">
+              <svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10M8 20V4M12 20V10M16 20V4M20 20V10"/></svg>
+            </div>
+            <span class="hero-service-text">Estructuras metálicas</span>
+          </div>
+          <div class="hero-service-item">
+            <div class="hero-service-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+            </div>
+            <span class="hero-service-text">Muebles industriales</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       STATS
+  ══════════════════════════════════════════ -->
+  <section id="stats">
+    <div class="stats-inner container">
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter">10</span><span class="stat-plus">+</span></div>
+        <div class="stat-label">Años de oficio</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter">300</span><span class="stat-plus">+</span></div>
+        <div class="stat-label">Obras en hierro</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter">100</span><span class="stat-plus">%</span></div>
+        <div class="stat-label">Fabricación propia</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter">24</span><span class="stat-plus">h</span></div>
+        <div class="stat-label">Respuesta garantizada</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SERVICIOS
+  ══════════════════════════════════════════ -->
+  <section id="servicios">
+    <div class="blueprint-overlay"></div>
+    <div class="container">
+      <div class="servicios-head">
+        <div>
+          <div class="tag">Especialidades en herrería</div>
+          <h2 class="section-title">Lo que <span>fabricamos</span></h2>
+          <p class="section-sub">Trabajamos el hierro en todas sus formas. Desde una reja hasta una estructura industrial o un mueble comercial a medida, todo fabricado en nuestro taller.</p>
+        </div>
+        <a href="https://wa.me/5493872222714" target="_blank" class="btn btn-outline" style="flex-shrink:0">
+          Consultá tu proyecto →
+        </a>
+      </div>
+
+      <div class="servicios-grid">
+
+        <div class="servicio-card reveal">
+          <div class="servicio-num">01</div>
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M15 3v18"/></svg>
+          </div>
+          <h3 class="servicio-title">Portones y accesos</h3>
+          <p class="servicio-desc">Portones corredizos y batientes fabricados a medida en hierro y chapa. Sistemas manuales y motorizados para accesos vehiculares y peatonales. Acabado en pintura anticorrosiva.</p>
+          <div class="servicio-arrow">Ver trabajos ›</div>
+        </div>
+
+        <div class="servicio-card reveal">
+          <div class="servicio-num">02</div>
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </div>
+          <h3 class="servicio-title">Rejas de seguridad</h3>
+          <p class="servicio-desc">Diseño y fabricación de rejas para ventanas, frentes, cercos y divisores. Opciones lisas, decorativas y con puntas ornamentales. Protección real sin sacrificar la estética.</p>
+          <div class="servicio-arrow">Ver trabajos ›</div>
+        </div>
+
+        <div class="servicio-card reveal">
+          <div class="servicio-num">03</div>
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+          </div>
+          <h3 class="servicio-title">Muebles industriales y comerciales</h3>
+          <p class="servicio-desc">Diseño y fabricación de muebles en hierro y acero para locales comerciales, negocios, oficinas y espacios industriales. Estantes, mostradores, soportes y equipamiento a medida con estética robusta y funcionalidad máxima.</p>
+          <div class="servicio-arrow">Ver trabajos ›</div>
+        </div>
+
+        <div class="servicio-card reveal">
+          <div class="servicio-num">04</div>
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10M8 20V4M12 20V10M16 20V4M20 20V10"/></svg>
+          </div>
+          <h3 class="servicio-title">Estructuras metálicas</h3>
+          <p class="servicio-desc">Construcción de estructuras tubulares para cocheras, tinglados, galpones y techos de gran luz. Cálculo, fabricación en taller e instalación en obra con total garantía de resistencia.</p>
+          <div class="servicio-arrow">Ver trabajos ›</div>
+        </div>
+
+        <div class="servicio-card reveal">
+          <div class="servicio-num">05</div>
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 3H3v10a2 2 0 002 2h14a2 2 0 002-2V3z"/><line x1="3" y1="15" x2="21" y2="15"/><path d="M5 15v3M12 15v3M19 15v3"/></svg>
+          </div>
+          <h3 class="servicio-title">Persianas metálicas</h3>
+          <p class="servicio-desc">Instalación de persianas metálicas de enrollar en acero y chapa expandida para locales comerciales e industriales. Cierre total de seguridad, ventilación integrada y alta durabilidad.</p>
+          <div class="servicio-arrow">Ver trabajos ›</div>
+        </div>
+
+        <div class="servicio-card reveal">
+          <div class="servicio-num">06</div>
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </div>
+          <h3 class="servicio-title">Escaleras y barandas</h3>
+          <p class="servicio-desc">Fabricación de escaleras metálicas rectas, en espiral o con diseño personalizado. Barandas para interiores y exteriores. Soldadura prolija y terminación pintada o con pintura en polvo.</p>
+          <div class="servicio-arrow">Ver trabajos ›</div>
+        </div>
+
+        <div class="servicio-card reveal">
+          <div class="servicio-num">07</div>
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 class="servicio-title">Herrería a medida</h3>
+          <p class="servicio-desc">Fabricación de cualquier pieza o estructura en hierro según plano o diseño propio. Reparación y refuerzo de estructuras existentes. Si lo podés imaginar en hierro, nosotros lo fabricamos.</p>
+          <div class="servicio-arrow">Ver trabajos ›</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TRABAJOS
+  ══════════════════════════════════════════ -->
+  <section id="trabajos">
+    <div class="container">
+      <div class="trabajos-head">
+        <div class="tag">Galería de proyectos</div>
+        <h2 class="section-title">Nuestros <span>trabajos</span></h2>
+        <p class="section-sub">Cada obra es única. Así quedan los trabajos cuando el hierro se trabaja con experiencia, precisión y compromiso.</p>
+      </div>
+    </div>
+
+    <div class="trabajos-grid">
+
+      <div class="trabajo-card reveal-left">
+        <img src="taurotrabajo1.jpg" alt="Portón corredizo doble hoja en chapa negra" loading="lazy" />
+        <div class="trabajo-corner"></div>
+        <div class="trabajo-overlay">
+          <span class="trabajo-cat">Portones y accesos</span>
+          <h3 class="trabajo-title">Portón corredizo doble hoja</h3>
+          <p class="trabajo-desc">Fabricación e instalación de portón en chapa acanalada negra, estructura en hierro cuadrado, tratamiento anticorrosivo y pintura epoxi. Acceso vehicular para vivienda particular, Salta.</p>
+          <div class="trabajo-fb">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Tauro Herrería
+          </div>
+        </div>
+      </div>
+
+      <div class="trabajo-card reveal-right">
+        <img src="taurotrabajo2.jpg" alt="Estructura metálica tipo tinglado" loading="lazy" />
+        <div class="trabajo-corner"></div>
+        <div class="trabajo-overlay">
+          <span class="trabajo-cat">Estructuras metálicas</span>
+          <h3 class="trabajo-title">Tinglado de gran escala</h3>
+          <p class="trabajo-desc">Estructura tubular de acero de gran envergadura para cobertura de espacios exteriores institucionales. Perfiles soldados en taller, instalación en obra y pintura anticorrosiva de terminación.</p>
+          <div class="trabajo-fb">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Tauro Herrería
+          </div>
+        </div>
+      </div>
+
+      <div class="trabajo-card reveal-left">
+        <img src="taurotrabajo3.jpg" alt="Reja decorativa con puntas de lanza" loading="lazy" />
+        <div class="trabajo-corner"></div>
+        <div class="trabajo-overlay">
+          <span class="trabajo-cat">Rejas y cercos perimetrales</span>
+          <h3 class="trabajo-title">Reja ornamental con puntas de lanza</h3>
+          <p class="trabajo-desc">Reja perimetral artesanal en hierro forjado con puntas de lanza y detalles decorativos. Seguridad y estética clásica en una sola pieza. Terminación en pintura negra brillante de alta durabilidad.</p>
+          <div class="trabajo-fb">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Tauro Herrería
+          </div>
+        </div>
+      </div>
+
+      <div class="trabajo-card reveal-right">
+        <img src="taurotrabajo4.jpg" alt="Persiana metálica comercial" loading="lazy" />
+        <div class="trabajo-corner"></div>
+        <div class="trabajo-overlay">
+          <span class="trabajo-cat">Persianas metálicas</span>
+          <h3 class="trabajo-title">Persiana metálica para frente comercial</h3>
+          <p class="trabajo-desc">Persiana de enrollar en acero expandido para local comercial. Sistema de cierre total con perfil de aluminio, ventilación integrada y máxima resistencia. Instalación profesional en un día de trabajo.</p>
+          <div class="trabajo-fb">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Tauro Herrería
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SAMUEL — VIDEO
+  ══════════════════════════════════════════ -->
+  <section id="samuel">
+    <div class="blueprint-overlay"></div>
+    <div class="container">
+      <div class="samuel-inner">
+
+        <div class="samuel-video-wrap reveal-left">
+          <div class="samuel-video-frame">
+            <video id="samuelVideo" loop playsinline preload="metadata">
+              <source src="samuel soldando.mp4" type="video/mp4" />
+            </video>
+            <div class="samuel-tag-top">En el taller</div>
+            <div class="samuel-play" id="samuelPlay">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <div class="samuel-frame-deco"></div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="tag">El herrero detrás de cada obra</div>
+          <h2 class="samuel-title">Samuel:<br/>la <span>mano</span><br/>que dobla el hierro</h2>
+          <p class="samuel-text">
+            Con más de una década de oficio en herrería, Samuel dirige cada trabajo desde el plano hasta la instalación final. Su técnica de soldadura, afinada obra a obra, garantiza cordones limpios, juntas precisas y estructuras que resisten décadas.
+          </p>
+          <p class="samuel-text">
+            En Tauro no subcontratamos nada. Cada corte, cada dobla, cada punto de soldadura lo hace el mismo equipo que va a instalarlo en tu obra. Esa continuidad es lo que marca la diferencia.
+          </p>
+          <a href="https://wa.me/5493872222714" target="_blank" class="btn btn-primary">
+            <span>Hablá directamente con nosotros</span>
+          </a>
+
+          <div class="samuel-data">
+            <div class="samuel-data-item">
+              <div class="samuel-data-val">10+</div>
+              <div class="samuel-data-label">Años de oficio</div>
+            </div>
+            <div class="samuel-data-item">
+              <div class="samuel-data-val">MIG/TIG</div>
+              <div class="samuel-data-label">Soldadura certificada</div>
+            </div>
+            <div class="samuel-data-item">
+              <div class="samuel-data-val">A medida</div>
+              <div class="samuel-data-label">Cada obra es única</div>
+            </div>
+            <div class="samuel-data-item">
+              <div class="samuel-data-val">100%</div>
+              <div class="samuel-data-label">Fabricación propia</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       POR QUÉ TAURO
+  ══════════════════════════════════════════ -->
+  <section id="porque">
+    <div class="porque-bg-text">HIERRO</div>
+    <div class="container">
+      <div class="porque-head">
+        <div class="tag">Por qué elegirnos</div>
+        <h2 class="section-title">Herrería con <span>respaldo</span></h2>
+        <p class="section-sub" style="margin:16px auto 0">No hacemos promesas que el hierro no pueda sostener.</p>
+      </div>
+
+      <div class="porque-grid">
+
+        <div class="porque-item reveal">
+          <div class="porque-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="porque-title">Material de primera</h3>
+          <p class="porque-desc">Trabajamos con hierro ángulo, cuadrado, tubo y chapa de calidad certificada. Sin sustitutos, sin atajos. La base del trabajo es el material correcto.</p>
+        </div>
+
+        <div class="porque-item reveal">
+          <div class="porque-icon-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="porque-title">Plazos reales</h3>
+          <p class="porque-desc">Te decimos cuándo va a estar antes de arrancar. Y lo cumplimos. Tu obra tiene tiempos, nosotros los respetamos.</p>
+        </div>
+
+        <div class="porque-item reveal">
+          <div class="porque-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3 class="porque-title">Trato directo</h3>
+          <p class="porque-desc">Hablás directamente con quien hace el trabajo. Sin intermediarios, sin cadena de mails. El presupuesto lo da la misma persona que va a soldar.</p>
+        </div>
+
+        <div class="porque-item reveal">
+          <div class="porque-icon-wrap">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <h3 class="porque-title">Precio justo y claro</h3>
+          <p class="porque-desc">El presupuesto que acordamos es el precio que pagás. Sin sorpresas, sin extras no acordados. Transparencia total desde el primer mensaje.</p>
+        </div>
+
+        <div class="porque-item reveal">
+          <div class="porque-icon-wrap">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3 class="porque-title">Soldadura de calidad</h3>
+          <p class="porque-desc">Cada cordón de soldadura es parejo, profundo y limpio. Porque una soldadura mal hecha no se ve hasta que falla. Nosotros garantizamos que no va a fallar.</p>
+        </div>
+
+        <div class="porque-item reveal">
+          <div class="porque-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .99h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <h3 class="porque-title">Respuesta en 24 horas</h3>
+          <p class="porque-desc">Escribinos por WhatsApp o Facebook y recibís respuesta el mismo día. Sin formularios, sin bots. Una persona real te atiende y te asesora.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PROCESO
+  ══════════════════════════════════════════ -->
+  <section id="proceso">
+    <div class="container">
+      <div class="proceso-head">
+        <div class="tag">Cómo trabajamos</div>
+        <h2 class="section-title">Del hierro <span>a tu obra</span></h2>
+        <p class="section-sub">Cuatro pasos claros, sin burocracia. Así es como funciona trabajar con Tauro.</p>
+      </div>
+
+      <div class="proceso-steps">
+
+        <div class="proceso-step reveal">
+          <div class="paso-num-wrap">
+            <div class="paso-num">01</div>
+            <div class="paso-dot"></div>
+          </div>
+          <h3 class="paso-title">Consulta y medición</h3>
+          <p class="paso-desc">Coordinamos una visita a tu obra o te asesoramos por WhatsApp. Tomamos medidas, evaluamos el terreno y definimos el trabajo.</p>
+        </div>
+
+        <div class="proceso-step reveal">
+          <div class="paso-num-wrap">
+            <div class="paso-num">02</div>
+            <div class="paso-dot"></div>
+          </div>
+          <h3 class="paso-title">Presupuesto detallado</h3>
+          <p class="paso-desc">En 24 horas te enviamos un presupuesto claro: materiales, mano de obra, plazos y forma de pago. Sin letra chica.</p>
+        </div>
+
+        <div class="proceso-step reveal">
+          <div class="paso-num-wrap">
+            <div class="paso-num">03</div>
+            <div class="paso-dot"></div>
+          </div>
+          <h3 class="paso-title">Fabricación en taller</h3>
+          <p class="paso-desc">Cortamos, soldamos y terminamos cada pieza en nuestro taller propio. Control de calidad en cada etapa: material, soldadura y terminación.</p>
+        </div>
+
+        <div class="proceso-step reveal">
+          <div class="paso-num-wrap">
+            <div class="paso-num">04</div>
+          </div>
+          <h3 class="paso-title">Instalación y entrega</h3>
+          <p class="paso-desc">Instalamos con nuestro propio equipo. No nos vamos hasta que todo quede firme, prolijo y vos estés conforme con el resultado.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PRESENCIA — CAMIONETA
+  ══════════════════════════════════════════ -->
+  <section id="presencia">
+    <img src="taurocamionetanegocio.jpg" alt="Tauro Herrería — llegamos a tu obra" loading="lazy" />
+    <div class="presencia-overlay">
+      <div class="container">
+        <div class="presencia-content reveal">
+          <div class="tag">Llegamos a tu obra</div>
+          <h2 class="presencia-title">TAURO<br/><span>en terreno</span></h2>
+          <div class="presencia-tel">387 · 2222714</div>
+          <p class="presencia-desc">Operamos en toda la provincia de Salta con nuestra propia flota. Desde el taller hasta tu obra, sin intermediarios. Llamanos o escribinos y coordinamos la visita.</p>
+        </div>
+      </div>
+    </div>
+    <div class="corner-tl" style="top:24px;left:24px;"></div>
+    <div class="corner-tr" style="top:24px;right:24px;"></div>
+    <div class="corner-bl" style="bottom:24px;left:24px;"></div>
+    <div class="corner-br" style="bottom:24px;right:24px;"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TESTIMONIOS
+  ══════════════════════════════════════════ -->
+  <section id="testimonios">
+    <div class="container">
+      <div class="testimonios-head">
+        <div class="tag">Lo que dicen nuestros clientes</div>
+        <h2 class="section-title">El hierro <span>no miente</span></h2>
+      </div>
+
+      <div class="testimonios-grid">
+
+        <div class="testimonio-card reveal">
+          <div class="testimonio-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonio-text">Le encargué el portón y la reja del frente de mi casa. Quedó impecable: bien soldado, prolijo y con buena terminación. Cumplió los plazos y el precio fue exactamente el acordado.</p>
+          <div class="testimonio-author">
+            <div class="author-avatar">MR</div>
+            <div>
+              <div class="author-name">Marcelo R.</div>
+              <div class="author-loc">Salta Capital</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonio-card reveal">
+          <div class="testimonio-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonio-text">Nos hicieron la estructura del tinglado cubierto en el club. Trabajo muy serio, vinieron puntual, la estructura quedó sólida y el acabado final fue mejor de lo que esperábamos.</p>
+          <div class="testimonio-author">
+            <div class="author-avatar">CG</div>
+            <div>
+              <div class="author-name">Carlos G.</div>
+              <div class="author-loc">Club Atlético, Salta</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonio-card reveal">
+          <div class="testimonio-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonio-text">La persiana metálica para el local quedó perfecta. Buen material, buena instalación, rápido. Se nota la experiencia en cada detalle. Ya les encargué las rejas de las ventanas también.</p>
+          <div class="testimonio-author">
+            <div class="author-avatar">VP</div>
+            <div>
+              <div class="author-name">Valeria P.</div>
+              <div class="author-loc">Local comercial, Salta</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CTA FINAL
+  ══════════════════════════════════════════ -->
+  <section id="contacto">
+    <div class="contacto-bg"></div>
+    <div class="corner-tl" style="top:32px;left:32px;"></div>
+    <div class="corner-tr" style="top:32px;right:32px;"></div>
+    <div class="corner-bl" style="bottom:32px;left:32px;"></div>
+    <div class="corner-br" style="bottom:32px;right:32px;"></div>
+    <div class="container">
+      <div class="contacto-inner reveal">
+        <div class="tag" style="justify-content:center">Hablemos</div>
+        <h2 class="contacto-title">Tu obra empieza<br/><span>hoy</span></h2>
+        <p class="contacto-sub">Contanos qué necesitás y te damos presupuesto sin costo. Rápido, claro y sin vueltas.</p>
+
+        <div class="contacto-actions">
+          <a href="https://wa.me/5493872222714" target="_blank" class="btn-whatsapp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Escribinos por WhatsApp
+          </a>
+          <a href="tel:+5493872222714" class="btn btn-outline" style="padding:16px 36px">
+            Llamar: 387-2222714
+          </a>
+        </div>
+
+        <p class="contacto-tel">Tel / WhatsApp: <a href="tel:+5493872222714">387 · 2222714</a></p>
+        <div class="contacto-fb">
+          <a href="https://web.facebook.com/profile.php?id=100063889722208&locale=es_LA" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Seguinos en Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <div class="logo-main">TAU<span>RO</span></div>
+          <div class="logo-sub">Soluciones Integrales · Salta</div>
+          <p>Herrería y muebles industriales: rejas, portones, estructuras metálicas, persianas, muebles comerciales y más. Fabricación propia, instalación profesional y garantía en cada obra.</p>
+          <a href="https://web.facebook.com/profile.php?id=100063889722208&locale=es_LA" target="_blank" class="footer-fb-link">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Seguinos en Facebook
+          </a>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Especialidades</div>
+          <ul class="footer-links">
+            <li><a href="#servicios">Portones y accesos</a></li>
+            <li><a href="#servicios">Rejas de seguridad</a></li>
+            <li><a href="#servicios">Muebles industriales</a></li>
+            <li><a href="#servicios">Estructuras metálicas</a></li>
+            <li><a href="#servicios">Persianas metálicas</a></li>
+            <li><a href="#servicios">Escaleras y barandas</a></li>
+            <li><a href="#servicios">Herrería a medida</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contacto</div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📞</span>
+            <span class="footer-contact-text"><a href="tel:+5493872222714" style="color:var(--gray-light)">387 · 2222714</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">💬</span>
+            <span class="footer-contact-text"><a href="https://wa.me/5493872222714" target="_blank" style="color:var(--gray-light)">WhatsApp directo</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📍</span>
+            <span class="footer-contact-text">Salta, Argentina</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon" style="font-size:12px;line-height:1.5">f</span>
+            <span class="footer-contact-text"><a href="https://web.facebook.com/profile.php?id=100063889722208&locale=es_LA" target="_blank" style="color:var(--gray-light)">Tauro Herrería en Facebook</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">🕐</span>
+            <span class="footer-contact-text">Lun – Sáb: 8:00 – 20:00 hs</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 <span>Tauro Soluciones Integrales</span>. Todos los derechos reservados. Salta, Argentina.</p>
+        <a href="https://web.facebook.com/profile.php?id=100063889722208&locale=es_LA" target="_blank" class="footer-fb-link">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          Facebook
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <script>
+    // ── Nav scroll effect ─────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── Hamburger / mobile menu ───────────────
+    const hamburger   = document.getElementById('hamburger');
+    const mobileMenu  = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ── Samuel video play / pause ─────────────
+    const samuelVideo = document.getElementById('samuelVideo');
+    const samuelPlay  = document.getElementById('samuelPlay');
+
+    samuelPlay.addEventListener('click', () => {
+      samuelVideo.play();
+      samuelPlay.classList.add('hidden');
+    });
+    samuelVideo.addEventListener('click', () => {
+      if (!samuelVideo.paused) {
+        samuelVideo.pause();
+        samuelPlay.classList.remove('hidden');
+      }
+    });
+    samuelVideo.addEventListener('ended', () => samuelPlay.classList.remove('hidden'));
+
+    // ── Counter animation ─────────────────────
+    function animateCounter(el, target, duration = 1800) {
+      let start = 0;
+      const step = ts => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / duration, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(e * target);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+    }
+
+    // ── Intersection Observer — reveal ────────
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer  = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Intersection Observer — counters ──────
+    let countersStarted = false;
+    const statsSection  = document.getElementById('stats');
+    const statsObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !countersStarted) {
+        countersStarted = true;
+        document.querySelectorAll('.counter').forEach(el => {
+          const t = parseInt(el.textContent, 10);
+          if (!isNaN(t)) animateCounter(el, t);
+        });
+      }
+    }, { threshold: 0.4 });
+
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // ── Smooth scroll ─────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+    // ── Hero entrance animation ───────────────
+    window.addEventListener('load', () => {
+      const items = [
+        { el: '.hero-badge',   delay: 100, duration: 600 },
+        { el: '.hero-title',   delay: 300, duration: 800, y: 24 },
+        { el: '.hero-desc',    delay: 600, duration: 800 },
+        { el: '.hero-actions', delay: 900, duration: 800 },
+      ];
+      items.forEach(({ el, delay, duration, y = 0 }) => {
+        const node = document.querySelector(el);
+        if (!node) return;
+        node.style.opacity = '0';
+        if (y) { node.style.transform = `translateY(${y}px)`; }
+        node.style.transition = `opacity ${duration}ms ease ${delay}ms, transform ${duration}ms ease ${delay}ms`;
+        setTimeout(() => {
+          node.style.opacity = '1';
+          if (y) node.style.transform = 'translateY(0)';
+        }, 50);
+      });
+    });
+  </script>
+
+</body>
+</html>
