@@ -3,827 +3,426 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tarjetas de Presentación — TAURO Soluciones Integrales</title>
+  <title>Tarjetas — TAURO Soluciones Integrales</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg:        #0a0a0a;
-      --bg-card:   #111111;
-      --orange:    #e85c0d;
-      --orange-d:  #c44d0a;
-      --border:    #222222;
-      --border-l:  #2e2e2e;
-      --white:     #f5f5f5;
-      --gray:      #707070;
-      --gray-l:    #9a9a9a;
-      --fh:        'Barlow Condensed', sans-serif;
-      --fb:        'Barlow', sans-serif;
+      --bg:     #0a0a0a;
+      --card:   #111111;
+      --orange: #e85c0d;
+      --ord:    #c44d0a;
+      --brd:    #252525;
+      --white:  #f4f4f2;
+      --gray:   #686868;
+      --gray-l: #9a9a9a;
+      --fh: 'Barlow Condensed', sans-serif;
+      --fb: 'Barlow', sans-serif;
     }
-
     * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#0d0d0d; padding:52px 24px 80px; font-family:var(--fb); }
 
-    body {
-      background: #0d0d0d;
-      font-family: var(--fb);
-      padding: 48px 24px;
-      min-height: 100vh;
+    /* ── CHROME ──────────────────────────────────── */
+    .page-eyebrow {
+      text-align:center; font-family:var(--fh); font-size:10px; font-weight:700;
+      letter-spacing:5px; text-transform:uppercase; color:var(--orange);
+      margin-bottom:52px; display:flex; align-items:center; justify-content:center; gap:16px;
     }
+    .page-eyebrow::before,.page-eyebrow::after {
+      content:''; flex:1; max-width:120px; height:1px;
+    }
+    .page-eyebrow::before { background:linear-gradient(to right,transparent,var(--orange)); }
+    .page-eyebrow::after  { background:linear-gradient(to left,transparent,var(--orange)); }
 
-    /* ── PAGE LAYOUT ─────────────────────── */
-    .page-title {
-      font-family: var(--fh);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--orange);
-      text-align: center;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .page-title::before, .page-title::after {
-      content: '';
-      display: block;
-      width: 48px;
-      height: 1px;
-      background: var(--orange);
-    }
+    .card-wrap { max-width:1050px; margin:0 auto 72px; }
+    .card-label { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+    .card-label-text { font-family:var(--fh); font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gray-l); }
+    .card-label-line { flex:1; height:1px; background:var(--brd); }
+    .card-label-dim  { font-family:var(--fh); font-size:10px; letter-spacing:2px; color:var(--gray); }
 
-    .card-section {
-      max-width: 1050px;
-      margin: 0 auto 64px;
+    .dl-btn {
+      display:block; margin:18px auto 0; background:transparent; color:var(--orange);
+      border:1px solid var(--orange); font-family:var(--fh); font-size:12px; font-weight:700;
+      letter-spacing:3px; text-transform:uppercase; padding:11px 40px; cursor:pointer;
+      transition:all .25s;
+      clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
     }
+    .dl-btn:hover { background:var(--orange); color:#fff; }
+    .dl-btn:disabled { opacity:.4; cursor:default; }
+    .divider { max-width:1050px; margin:0 auto 72px; height:1px; background:var(--brd); }
 
-    .section-label {
-      font-family: var(--fh);
-      font-size: 22px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--white);
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .section-label span {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: var(--gray);
-      border: 1px solid var(--border-l);
-      padding: 4px 10px;
-    }
-
-    .download-btn {
-      display: block;
-      margin: 20px auto 0;
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      font-family: var(--fh);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 12px 36px;
-      cursor: pointer;
-      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-      transition: background .2s;
-    }
-    .download-btn:hover { background: #c44d0a; }
-    .download-btn:disabled { background: #555; cursor: default; }
-
-    /* ══════════════════════════════════════════
-       CARD FRONT — 1050 × 600
-    ══════════════════════════════════════════ */
+    /* ════════════════════════════════════════════════
+       FRENTE  1050 × 600
+    ════════════════════════════════════════════════ */
     #card-front {
-      width: 1050px;
-      height: 600px;
-      position: relative;
-      display: flex;
-      overflow: hidden;
-      background: var(--bg);
-      font-family: var(--fh);
+      width:1050px; height:600px;
+      display:flex; position:relative; overflow:hidden;
+      background:var(--bg);
     }
 
-    /* LEFT PANEL */
+    /* ── LEFT ── */
     .cf-left {
-      width: 560px;
-      flex-shrink: 0;
-      position: relative;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 44px 48px 40px 52px;
-      z-index: 2;
+      width:590px; flex-shrink:0; position:relative;
+      display:flex; flex-direction:column;
+      padding:36px 48px 36px 50px; z-index:2; overflow:hidden;
     }
-
-    /* Orange vertical accent */
-    .cf-left::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 4px; height: 100%;
-      background: var(--orange);
-    }
-
-    /* Blueprint grid (subtle) */
-    .cf-left::after {
-      content: '';
-      position: absolute;
-      inset: 0;
+    /* Thin orange left border */
+    .cf-left::before { content:''; position:absolute; top:0;left:0; width:4px;height:100%; background:var(--orange); }
+    /* Grid */
+    .cf-grid {
+      position:absolute; inset:0; pointer-events:none;
       background-image:
-        linear-gradient(rgba(232,92,13,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(232,92,13,.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
+        linear-gradient(rgba(232,92,13,.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(232,92,13,.03) 1px,transparent 1px);
+      background-size:44px 44px;
     }
 
-    .cf-top {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
+    /* — Header row — */
+    .cf-header { position:relative; z-index:1; display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:28px; }
+    .cf-wm-main { font-family:var(--fh); font-size:26px; font-weight:900; letter-spacing:6px; text-transform:uppercase; color:var(--white); line-height:1; }
+    .cf-wm-main em { color:var(--orange); font-style:normal; }
+    .cf-wm-sub  { font-family:var(--fh); font-size:13px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--gray); margin-top:4px; }
 
-    /* TAURO wordmark */
-    .cf-wordmark {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-    }
-    .cf-wordmark-main {
-      font-family: var(--fh);
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: var(--white);
-    }
-    .cf-wordmark-main em { color: var(--orange); font-style: normal; }
-    .cf-wordmark-sub {
-      font-family: var(--fh);
-      font-size: 8px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gray);
-      margin-top: 3px;
-    }
+    /* Blueprint tick marks top right */
+    .cf-ticks { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+    .cf-tick-row { display:flex; gap:3px; }
+    .cf-tick { width:12px; height:1.5px; background:rgba(232,92,13,.3); }
+    .cf-tick.s { width:6px; }
+    .cf-loc-tag { font-family:var(--fh); font-size:7px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:rgba(232,92,13,.4); }
 
-    /* Taurus bull emblem SVG */
-    .cf-bull {
-      width: 52px;
-      height: 52px;
-      opacity: .85;
+    /* — Name block — */
+    .cf-name-block { position:relative; z-index:1; flex:1; display:flex; flex-direction:column; justify-content:center; }
+    .cf-role {
+      display:inline-flex; align-items:center; gap:8px; margin-bottom:10px;
+      font-family:var(--fh); font-size:16px; font-weight:700; letter-spacing:3.5px;
+      text-transform:uppercase; color:var(--orange);
     }
-
-    /* MAIN NAME AREA */
-    .cf-center {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 12px 0;
-    }
-
-    .cf-tag {
-      font-family: var(--fh);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--orange);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .cf-tag::before {
-      content: '';
-      display: inline-block;
-      width: 18px;
-      height: 2px;
-      background: var(--orange);
-    }
+    .cf-role::before { content:''; width:18px; height:2px; background:var(--orange); }
 
     .cf-name {
-      font-family: var(--fh);
-      font-size: 46px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -1px;
-      line-height: .95;
-      color: var(--white);
+      font-family:var(--fh); font-size:56px; font-weight:900;
+      text-transform:uppercase; letter-spacing:-1px; line-height:.94;
+      color:var(--white);
     }
+    /* Thin orange underline accent */
+    .cf-name-accent { width:64px; height:3px; background:var(--orange); margin:14px 0 14px; }
 
     .cf-subtitle {
-      font-family: var(--fb);
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--gray-l);
-      line-height: 1.5;
-      margin-top: 14px;
-      max-width: 340px;
-      border-left: 2px solid var(--orange);
-      padding-left: 12px;
+      font-family:var(--fb); font-size:20px; font-weight:400;
+      color:var(--gray-l); line-height:1.45; max-width:420px;
     }
 
-    /* CONTACT */
-    .cf-contacts {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+    /* — Contacts — */
+    .cf-contacts { position:relative; z-index:1; margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--brd); }
+    .cf-ci {
+      padding:13px 16px 13px 0;
+      border-right:1px solid var(--brd);
+      border-bottom:1px solid var(--brd);
+      display:flex; align-items:center; gap:11px;
     }
+    .cf-ci:nth-child(even)  { border-right:none; padding-left:16px; }
+    .cf-ci:nth-child(n+3)   { border-bottom:none; }
 
-    .cf-contact-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .ci-box {
+      width:30px; height:30px; flex-shrink:0;
+      background:rgba(232,92,13,.1); border:1px solid rgba(232,92,13,.2);
+      display:flex; align-items:center; justify-content:center;
     }
-    .cf-contact-icon {
-      width: 22px;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .cf-contact-icon svg {
-      width: 14px;
-      height: 14px;
-      stroke: var(--orange);
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .cf-contact-text {
-      font-family: var(--fb);
-      font-size: 12.5px;
-      font-weight: 400;
-      color: var(--gray-l);
-      letter-spacing: .3px;
-    }
-    .cf-contact-text strong {
-      font-weight: 600;
-      color: var(--white);
-    }
+    .ci-box svg { width:14px; height:14px; stroke:var(--orange); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
-    /* Diagonal separator between left and right */
-    .cf-diagonal {
-      position: absolute;
-      top: 0;
-      left: 524px;
-      width: 80px;
-      height: 100%;
-      z-index: 3;
-      background: linear-gradient(to right, var(--bg) 40%, transparent 100%);
-      clip-path: polygon(0 0, 60% 0, 100% 100%, 0 100%);
-    }
+    .ci-info {}
+    .ci-label { font-family:var(--fh); font-size:14px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--orange); line-height:1; margin-bottom:4px; }
+    .ci-data  { font-family:var(--fb); font-size:18px; font-weight:600; color:var(--white); line-height:1.2; }
 
-    /* RIGHT PANEL — photo */
-    .cf-right {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-    }
-    .cf-right-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      filter: brightness(.45) saturate(.5);
+    /* ── RIGHT — photo ── */
+    .cf-right { flex:1; position:relative; overflow:hidden; }
+    .cf-right img {
+      width:100%; height:100%; object-fit:cover; object-position:center 20%;
+      filter:brightness(.5) saturate(.45) contrast(1.05);
     }
     .cf-right-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to right, var(--bg) 0%, transparent 40%),
-        linear-gradient(to bottom, transparent 50%, rgba(10,10,10,.6) 100%);
+      position:absolute; inset:0;
+      background:linear-gradient(to right,var(--bg) 0%,rgba(10,10,10,.15) 60%,transparent 100%);
     }
+    /* Vertical orange line on seam */
+    .cf-seam { position:absolute; top:0;left:0; width:2px;height:100%; background:linear-gradient(to bottom,transparent,var(--orange) 20%,var(--orange) 80%,transparent); }
+    /* Ghost TAURO on photo */
+    .cf-ghost {
+      position:absolute; bottom:20px; right:12px;
+      font-family:var(--fh); font-size:72px; font-weight:900; text-transform:uppercase;
+      letter-spacing:-2px; color:transparent;
+      -webkit-text-stroke:1px rgba(232,92,13,.2); line-height:1;
+      z-index:2; user-select:none; pointer-events:none;
+    }
+    /* Corner accents */
+    .c-tr { position:absolute; top:18px;right:18px; width:20px;height:20px; border-top:1.5px solid var(--orange); border-right:1.5px solid var(--orange); z-index:3; }
+    .c-br { position:absolute; bottom:18px;right:18px; width:20px;height:20px; border-bottom:1.5px solid var(--orange); border-right:1.5px solid var(--orange); z-index:3; }
 
-    /* Corner accent on right */
-    .cf-corner-tr {
-      position: absolute;
-      top: 20px; right: 20px;
-      width: 24px; height: 24px;
-      border-top: 2px solid var(--orange);
-      border-right: 2px solid var(--orange);
-      z-index: 4;
-    }
-    .cf-corner-br {
-      position: absolute;
-      bottom: 20px; right: 20px;
-      width: 24px; height: 24px;
-      border-bottom: 2px solid var(--orange);
-      border-right: 2px solid var(--orange);
-      z-index: 4;
-    }
-
-    /* Salta label bottom right */
-    .cf-location {
-      position: absolute;
-      bottom: 24px;
-      right: 56px;
-      font-family: var(--fh);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(232,92,13,.6);
-      z-index: 4;
-    }
-
-    /* ══════════════════════════════════════════
-       CARD BACK — 1050 × 600
-    ══════════════════════════════════════════ */
+    /* ════════════════════════════════════════════════
+       DORSO  1050 × 600
+    ════════════════════════════════════════════════ */
     #card-back {
-      width: 1050px;
-      height: 600px;
-      position: relative;
-      overflow: hidden;
-      background: #f2f2f0;
-      font-family: var(--fh);
-      display: flex;
-      flex-direction: column;
+      width:1050px; height:600px; position:relative; overflow:hidden;
+      background:#e8e7e3; display:flex; flex-direction:column;
     }
 
-    /* Top orange bar */
-    .cb-top-bar {
-      background: var(--orange);
-      padding: 22px 52px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      flex-shrink: 0;
-      overflow: hidden;
+    /* — Header dark — */
+    .cb-head {
+      background:var(--bg); height:90px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 48px; position:relative; overflow:hidden;
     }
-    .cb-top-bar::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        -45deg, transparent, transparent 8px,
-        rgba(0,0,0,.07) 8px, rgba(0,0,0,.07) 16px
-      );
+    .cb-head::after { content:''; position:absolute; bottom:0;left:0;right:0; height:3px; background:linear-gradient(to right,var(--orange) 0%,var(--orange) 55%,transparent 100%); }
+    /* subtle grid */
+    .cb-head-grid {
+      position:absolute; inset:0; pointer-events:none;
+      background-image:linear-gradient(rgba(232,92,13,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,92,13,.05) 1px,transparent 1px);
+      background-size:28px 28px;
     }
 
-    .cb-bar-title {
-      font-family: var(--fh);
-      font-size: 34px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #fff;
-      position: relative;
-      z-index: 1;
-      line-height: 1;
-    }
+    .cb-brand { position:relative;z-index:1; display:flex; align-items:center; gap:16px; }
+    .cb-bull-box { width:54px;height:54px; border:1.5px solid var(--orange); background:rgba(232,92,13,.07); display:flex;align-items:center;justify-content:center; flex-shrink:0; }
+    .cb-brand-text {}
+    .cb-brand-name { font-family:var(--fh); font-size:38px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:var(--white);line-height:1; }
+    .cb-brand-name em { color:var(--orange); font-style:normal; }
+    .cb-brand-sub { font-family:var(--fh); font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-top:5px; }
 
-    .cb-bar-brand {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-    .cb-bar-brand-main {
-      font-family: var(--fh);
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: #fff;
-      line-height: 1;
-    }
-    .cb-bar-brand-sub {
-      font-family: var(--fh);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.7);
-      margin-top: 3px;
-    }
+    /* Orange badge right */
+    .cb-badge { position:relative;z-index:1; background:var(--orange); padding:12px 24px; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); }
+    .cb-badge-main { font-family:var(--fh); font-size:30px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#fff;line-height:1; }
+    .cb-badge-sub  { font-family:var(--fh); font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:4px; }
 
-    /* Body area */
-    .cb-body {
-      flex: 1;
-      display: flex;
-      position: relative;
-      overflow: hidden;
-    }
+    /* — Body — */
+    .cb-body { flex:1; display:flex; position:relative; overflow:hidden; }
 
-    /* Diagonal deco — dark slab on the right */
-    .cb-deco-slab {
-      position: absolute;
-      top: 0; right: 0;
-      width: 340px;
-      height: 100%;
-      background: #111;
-      clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
-      z-index: 1;
-    }
+    /* Photo panel right */
+    .cb-photo { position:absolute;top:0;right:0; width:310px;height:100%; overflow:hidden; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); z-index:1; }
+    .cb-photo img { width:100%;height:100%;object-fit:cover;object-position:center center;filter:brightness(.38) saturate(.4) contrast(1.05); }
+    .cb-photo-overlay { position:absolute;inset:0; background:linear-gradient(to right,var(--bg) 0%,rgba(10,10,10,.15) 55%,transparent 100%); }
+    .cb-photo-seam { position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(to bottom,transparent,var(--orange) 20%,var(--orange) 80%,transparent); }
+    /* Corner accents on photo */
+    .cb-photo .c-tr { position:absolute;top:16px;right:16px;width:18px;height:18px;border-top:1.5px solid var(--orange);border-right:1.5px solid var(--orange);z-index:2; }
+    .cb-photo .c-br { position:absolute;bottom:16px;right:16px;width:18px;height:18px;border-bottom:1.5px solid var(--orange);border-right:1.5px solid var(--orange);z-index:2; }
+    /* Ghost TAURO on photo */
+    .cb-photo-ghost { position:absolute;bottom:16px;right:8px;font-family:var(--fh);font-size:52px;font-weight:900;text-transform:uppercase;letter-spacing:-1px;color:transparent;-webkit-text-stroke:1px rgba(232,92,13,.2);line-height:1;z-index:2;user-select:none;pointer-events:none; }
 
-    /* Bull emblem on dark slab */
-    .cb-emblem-wrap {
-      position: absolute;
-      right: 60px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
+    /* — Services — */
+    .cb-services { flex:1; padding:26px 44px 24px 44px; position:relative;z-index:0; display:flex;flex-direction:column;justify-content:space-between; }
 
-    .cb-emblem-circle {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      border: 2px solid var(--orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .cb-emblem-circle::before {
-      content: '';
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      border: 1px solid rgba(232,92,13,.3);
-    }
+    .cb-srv-header { font-family:var(--fh); font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#555; margin-bottom:14px; display:flex;align-items:center;gap:8px; }
+    .cb-srv-header::after { content:'';flex:1;height:1px;background:rgba(0,0,0,.15); max-width:280px; }
 
-    .cb-emblem-label {
-      font-family: var(--fh);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--orange);
-    }
+    .cb-srv-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px 24px; }
+    .cb-srv-item { display:flex;align-items:center;gap:8px; font-family:var(--fb); font-size:20px;font-weight:500;color:#1a1a1a;line-height:1.25; }
+    .cb-srv-item::before { content:''; width:14px;height:2px;background:var(--orange);flex-shrink:0; }
 
-    /* Services area */
-    .cb-services {
-      flex: 1;
-      padding: 32px 52px 28px;
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    /* Tagline row */
+    .cb-tagline-row { padding-top:12px; border-top:1px solid rgba(0,0,0,.12); display:flex;align-items:center;justify-content:space-between; }
+    .cb-tagline { font-family:var(--fh); font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#111;line-height:1; }
+    .cb-tagline strong { color:var(--orange); }
+    .cb-tagline-deco { display:flex;gap:4px; }
+    .cb-tagline-deco span { display:block;width:6px;height:6px;background:var(--orange);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+    .cb-tagline-deco span:nth-child(2) { opacity:.45; }
+    .cb-tagline-deco span:nth-child(3) { opacity:.18; }
 
-    .cb-services-label {
-      font-family: var(--fh);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #111;
-      opacity: .5;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .cb-services-label::after {
-      content: '';
-      display: block;
-      flex: 1;
-      height: 1px;
-      background: #111;
-      opacity: .2;
-    }
-
-    .cb-services-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 28px;
-      flex: 1;
-      align-content: start;
-    }
-
-    .cb-service-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-family: var(--fb);
-      font-size: 12.5px;
-      font-weight: 400;
-      color: #1a1a1a;
-      line-height: 1.4;
-    }
-    .cb-service-item::before {
-      content: '';
-      display: block;
-      width: 5px;
-      height: 5px;
-      background: var(--orange);
-      flex-shrink: 0;
-      margin-top: 5px;
-      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-    }
-
-    /* Tagline */
-    .cb-tagline-wrap {
-      border-top: 1px solid rgba(0,0,0,.12);
-      padding-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .cb-tagline {
-      font-family: var(--fh);
-      font-size: 18px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #111;
-    }
-    .cb-tagline em {
-      color: var(--orange);
-      font-style: normal;
-    }
-
-    .cb-tagline-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--orange);
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* Bottom strip */
-    .cb-bottom-strip {
-      height: 6px;
-      background: var(--bg);
-      position: relative;
-      flex-shrink: 0;
-    }
-    .cb-bottom-strip::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 120px; height: 6px;
-      background: var(--orange);
-    }
-
-    /* ── PAGE CHROME ──────────────────────── */
-    .divider {
-      max-width: 1050px;
-      margin: 0 auto 48px;
-      height: 1px;
-      background: linear-gradient(to right, transparent, #2e2e2e, transparent);
-    }
-
+    /* Bottom bar */
+    .cb-bot { height:7px;background:var(--bg);flex-shrink:0;position:relative; }
+    .cb-bot::before { content:'';position:absolute;top:0;left:48px;width:180px;height:7px;background:var(--orange); }
+    .cb-bot::after  { content:'';position:absolute;top:0;left:236px;width:36px;height:7px;background:rgba(232,92,13,.3); }
   </style>
 </head>
 <body>
 
-  <p class="page-title">Tarjetas de Presentación · TAURO Soluciones Integrales</p>
+<p class="page-eyebrow">Tarjetas de Presentación · TAURO Soluciones Integrales</p>
 
-  <!-- ══════════════════════════════════
-       FRENTE
-  ══════════════════════════════════ -->
-  <div class="card-section">
-    <div class="section-label">
-      Frente
-      <span>1050 × 600 px</span>
-    </div>
-
-    <div id="card-front">
-
-      <!-- LEFT -->
-      <div class="cf-left">
-
-        <div class="cf-top">
-          <div class="cf-wordmark">
-            <div class="cf-wordmark-main">TAU<em>RO</em></div>
-            <div class="cf-wordmark-sub">Soluciones Integrales</div>
-          </div>
-
-          <!-- Geometric bull SVG -->
-          <svg class="cf-bull" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- outer ring -->
-            <circle cx="40" cy="40" r="37" stroke="#e85c0d" stroke-width="1.5"/>
-            <circle cx="40" cy="40" r="31" stroke="#e85c0d" stroke-width=".5" opacity=".4"/>
-            <!-- bull head geometric -->
-            <!-- Head base -->
-            <polygon points="40,18 56,30 52,52 40,56 28,52 24,30" fill="none" stroke="#e85c0d" stroke-width="1.5" stroke-linejoin="round"/>
-            <!-- Left horn -->
-            <polyline points="26,28 16,18 22,30" fill="none" stroke="#e85c0d" stroke-width="1.5" stroke-linejoin="round"/>
-            <!-- Right horn -->
-            <polyline points="54,28 64,18 58,30" fill="none" stroke="#e85c0d" stroke-width="1.5" stroke-linejoin="round"/>
-            <!-- Eyes -->
-            <circle cx="33" cy="37" r="2.5" fill="#e85c0d"/>
-            <circle cx="47" cy="37" r="2.5" fill="#e85c0d"/>
-            <!-- Nose ring -->
-            <path d="M35,50 Q40,55 45,50" stroke="#e85c0d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-            <!-- Nose dots -->
-            <circle cx="36.5" cy="50" r="1.5" fill="#e85c0d" opacity=".6"/>
-            <circle cx="43.5" cy="50" r="1.5" fill="#e85c0d" opacity=".6"/>
-            <!-- Center mark -->
-            <line x1="40" y1="18" x2="40" y2="24" stroke="#e85c0d" stroke-width="1" opacity=".5"/>
-          </svg>
-        </div>
-
-        <div class="cf-center">
-          <div class="cf-tag">Herrero y fundador</div>
-          <div class="cf-name">DANTE SAMUEL<br/>NUÑEZ</div>
-          <div class="cf-subtitle">Soluciones integrales en soldaduras y muebles comerciales</div>
-        </div>
-
-        <div class="cf-contacts">
-
-          <div class="cf-contact-item">
-            <div class="cf-contact-icon">
-              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .99h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-            </div>
-            <span class="cf-contact-text"><strong>387 – 2222714</strong></span>
-          </div>
-
-          <div class="cf-contact-item">
-            <div class="cf-contact-icon">
-              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <span class="cf-contact-text">dantesamuelnunez@gmail.com</span>
-          </div>
-
-          <div class="cf-contact-item">
-            <div class="cf-contact-icon">
-              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-            </div>
-            <span class="cf-contact-text">Tauro Soluciones Integrales</span>
-          </div>
-
-          <div class="cf-contact-item">
-            <div class="cf-contact-icon">
-              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </div>
-            <span class="cf-contact-text">@tauro_solucionesintegrales</span>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Diagonal fade -->
-      <div class="cf-diagonal"></div>
-
-      <!-- RIGHT — photo -->
-      <div class="cf-right">
-        <img
-          class="cf-right-img"
-          src="https://fede-ia.github.io/tauro-herreria/tauroreparacionesespeciales.jpg"
-          alt="Trabajo en altura"
-          crossorigin="anonymous"
-        />
-        <div class="cf-right-overlay"></div>
-        <div class="cf-corner-tr"></div>
-        <div class="cf-corner-br"></div>
-        <div class="cf-location">Salta · Argentina</div>
-      </div>
-
-    </div>
-
-    <button class="download-btn" onclick="downloadCard('card-front', 'tauro-frente.png')">
-      Descargar PNG — Frente
-    </button>
+<!-- ══════════ FRENTE ══════════ -->
+<div class="card-wrap">
+  <div class="card-label">
+    <span class="card-label-text">Frente</span>
+    <div class="card-label-line"></div>
+    <span class="card-label-dim">1050 × 600 px</span>
   </div>
 
-  <div class="divider"></div>
+  <div id="card-front">
+    <div class="cf-left">
+      <div class="cf-grid"></div>
 
-  <!-- ══════════════════════════════════
-       DORSO
-  ══════════════════════════════════ -->
-  <div class="card-section">
-    <div class="section-label">
-      Dorso
-      <span>1050 × 600 px</span>
-    </div>
-
-    <div id="card-back">
-
-      <!-- TOP ORANGE BAR -->
-      <div class="cb-top-bar">
-        <div class="cb-bar-title">Calidad y eficiencia</div>
-        <div class="cb-bar-brand">
-          <div class="cb-bar-brand-main">TAU<span style="opacity:.7">RO</span></div>
-          <div class="cb-bar-brand-sub">Soluciones Integrales · Salta</div>
+      <!-- Header -->
+      <div class="cf-header">
+        <div>
+          <div class="cf-wm-main">TAU<em>RO</em></div>
+          <div class="cf-wm-sub">Soluciones Integrales</div>
+        </div>
+        <div class="cf-ticks">
+          <span class="cf-loc-tag">Salta · ARG</span>
+          <div class="cf-tick-row">
+            <div class="cf-tick"></div>
+            <div class="cf-tick"></div>
+            <div class="cf-tick s"></div>
+          </div>
         </div>
       </div>
 
-      <!-- BODY -->
-      <div class="cb-body">
-
-        <!-- Dark diagonal slab (right) -->
-        <div class="cb-deco-slab"></div>
-
-        <!-- Bull emblem on dark slab -->
-        <div class="cb-emblem-wrap">
-          <div class="cb-emblem-circle">
-            <svg width="88" height="88" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="40,14 60,28 56,56 40,62 24,56 20,28" fill="none" stroke="#e85c0d" stroke-width="1.5" stroke-linejoin="round"/>
-              <polyline points="22,26 10,14 18,28" fill="none" stroke="#e85c0d" stroke-width="1.5" stroke-linejoin="round"/>
-              <polyline points="58,26 70,14 62,28" fill="none" stroke="#e85c0d" stroke-width="1.5" stroke-linejoin="round"/>
-              <circle cx="31" cy="36" r="3" fill="#e85c0d"/>
-              <circle cx="49" cy="36" r="3" fill="#e85c0d"/>
-              <path d="M33,53 Q40,59 47,53" stroke="#e85c0d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-              <line x1="40" y1="14" x2="40" y2="62" stroke="#e85c0d" stroke-width=".5" opacity=".2"/>
-              <line x1="20" y1="28" x2="60" y2="28" stroke="#e85c0d" stroke-width=".5" opacity=".2"/>
-              <!-- TAURO text arc (simulated with line) -->
-              <text x="40" y="76" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="7" font-weight="800" letter-spacing="5" fill="#e85c0d" text-transform="uppercase">TAURO</text>
-            </svg>
-          </div>
-          <div class="cb-emblem-label">Est. Salta · Arg.</div>
-        </div>
-
-        <!-- Services -->
-        <div class="cb-services">
-
-          <div>
-            <div class="cb-services-label">Nuestros servicios</div>
-            <div class="cb-services-grid">
-              <div class="cb-service-item">Portones automatizados</div>
-              <div class="cb-service-item">Barandas para escalera</div>
-              <div class="cb-service-item">Portones corredizos</div>
-              <div class="cb-service-item">Barandas para balcón</div>
-              <div class="cb-service-item">Portones de abrir o plegables</div>
-              <div class="cb-service-item">Muebles comerciales e industriales</div>
-              <div class="cb-service-item">Rejas en general</div>
-              <div class="cb-service-item">Vitrinas, mostradores, estanterías</div>
-              <div class="cb-service-item">Techos y tinglados</div>
-              <div class="cb-service-item">Jaulas para vehículos</div>
-              <div class="cb-service-item">Chapas decorativas</div>
-              <div class="cb-service-item">Parrillas · Asadores · Basureros</div>
-            </div>
-          </div>
-
-          <div class="cb-tagline-wrap">
-            <div class="cb-tagline-dot"></div>
-            <div class="cb-tagline">Diseños <em>Personalizados</em> con láser</div>
-            <div class="cb-tagline-dot"></div>
-          </div>
-
-        </div>
+      <!-- Name -->
+      <div class="cf-name-block">
+        <div class="cf-role">Herrero fundador</div>
+        <div class="cf-name">DANTE SAMUEL<br/>NUÑEZ</div>
+        <div class="cf-name-accent"></div>
+        <div class="cf-subtitle">Soluciones integrales en soldaduras y muebles comerciales</div>
       </div>
 
-      <!-- BOTTOM STRIP -->
-      <div class="cb-bottom-strip"></div>
+      <!-- Contacts -->
+      <div class="cf-contacts">
 
+        <div class="cf-ci">
+          <div class="ci-box">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 .99h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="ci-info">
+            <div class="ci-label">Teléfono</div>
+            <div class="ci-data">387 – 2222714</div>
+          </div>
+        </div>
+
+        <div class="cf-ci">
+          <div class="ci-box">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="ci-info">
+            <div class="ci-label">Email</div>
+            <div class="ci-data" style="font-size:16px">dantesamuelnunez@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="cf-ci">
+          <div class="ci-box">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </div>
+          <div class="ci-info">
+            <div class="ci-label">Facebook</div>
+            <div class="ci-data" style="font-size:17px">Tauro Soluciones Integrales</div>
+          </div>
+        </div>
+
+        <div class="cf-ci">
+          <div class="ci-box">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="ci-info">
+            <div class="ci-label">Instagram</div>
+            <div class="ci-data" style="font-size:17px">@tauro_solucionesintegrales</div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <button class="download-btn" onclick="downloadCard('card-back', 'tauro-dorso.png')">
-      Descargar PNG — Dorso
-    </button>
+    <!-- Photo right -->
+    <div class="cf-right">
+      <img src="https://fede-ia.github.io/tauro-herreria/tauroreparacionesespeciales.jpg" alt="" crossorigin="anonymous" />
+      <div class="cf-right-overlay"></div>
+      <div class="cf-seam"></div>
+      <div class="cf-ghost">TAURO</div>
+      <div class="c-tr"></div>
+      <div class="c-br"></div>
+    </div>
   </div>
 
-  <script>
-    async function downloadCard(id, filename) {
-      const btn = event.currentTarget;
-      btn.disabled = true;
-      btn.textContent = 'Generando PNG...';
-      try {
-        const el = document.getElementById(id);
-        const canvas = await html2canvas(el, {
-          scale: 2,
-          useCORS: true,
-          allowTaint: false,
-          backgroundColor: null,
-          width: el.offsetWidth,
-          height: el.offsetHeight,
-          logging: false,
-        });
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        btn.textContent = '✓ Descargado — Descargar PNG nuevamente';
-      } catch(e) {
-        btn.textContent = 'Error — intentá de nuevo';
-        console.error(e);
-      }
-      btn.disabled = false;
+  <button class="dl-btn" onclick="dl('card-front','tauro-frente.png',this)">Descargar PNG — Frente</button>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════ DORSO ══════════ -->
+<div class="card-wrap">
+  <div class="card-label">
+    <span class="card-label-text">Dorso</span>
+    <div class="card-label-line"></div>
+    <span class="card-label-dim">1050 × 600 px</span>
+  </div>
+
+  <div id="card-back">
+
+    <!-- Dark header -->
+    <div class="cb-head">
+      <div class="cb-head-grid"></div>
+      <div class="cb-brand">
+        <div class="cb-brand-text">
+          <div class="cb-brand-name">TAU<em>RO</em></div>
+          <div class="cb-brand-sub">Soluciones Integrales · Salta, Argentina</div>
+        </div>
+      </div>
+      <div class="cb-badge">
+        <div class="cb-badge-main">Calidad y eficiencia</div>
+        <div class="cb-badge-sub">Herrería · Soldadura · Estructuras</div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="cb-body">
+      <!-- Photo panel right -->
+      <div class="cb-photo">
+        <img src="https://fede-ia.github.io/tauro-herreria/taurotrabajo1.jpg" alt="" crossorigin="anonymous" style="object-position:center 40%" />
+        <div class="cb-photo-overlay"></div>
+        <div class="cb-photo-seam"></div>
+        <div class="c-tr"></div>
+        <div class="c-br"></div>
+        <div class="cb-photo-ghost">TAURO</div>
+      </div>
+
+      <!-- Services -->
+      <div class="cb-services">
+        <div>
+          <div class="cb-srv-header">Nuestros servicios</div>
+          <div class="cb-srv-grid">
+            <div class="cb-srv-item">Portones automatizados</div>
+            <div class="cb-srv-item">Barandas para escalera</div>
+            <div class="cb-srv-item">Portones corredizos</div>
+            <div class="cb-srv-item">Barandas para balcón</div>
+            <div class="cb-srv-item">Portones de abrir y plegables</div>
+            <div class="cb-srv-item">Rejas en general</div>
+            <div class="cb-srv-item">Techos y tinglados</div>
+            <div class="cb-srv-item">Jaulas para vehículos</div>
+            <div class="cb-srv-item">Chapas decorativas</div>
+            <div class="cb-srv-item">Parrillas · Asadores</div>
+          </div>
+        </div>
+        <div class="cb-tagline-row">
+          <div class="cb-tagline">Diseños <strong>Personalizados</strong> con láser</div>
+          <div class="cb-tagline-deco"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cb-bot"></div>
+  </div>
+
+  <button class="dl-btn" onclick="dl('card-back','tauro-dorso.png',this)">Descargar PNG — Dorso</button>
+</div>
+
+<script>
+  async function dl(id, filename, btn) {
+    btn.disabled = true; btn.textContent = 'Generando…';
+    try {
+      const el = document.getElementById(id);
+      const canvas = await html2canvas(el, {
+        scale:2, useCORS:true, allowTaint:false,
+        backgroundColor:null, logging:false,
+        width:el.offsetWidth, height:el.offsetHeight
+      });
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      btn.textContent = '✓ Listo — Descargar de nuevo';
+    } catch(e) {
+      btn.textContent = 'Error — intentá de nuevo';
+      console.error(e);
     }
-  </script>
-
+    btn.disabled = false;
+  }
+</script>
 </body>
 </html>
